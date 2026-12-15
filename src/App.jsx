@@ -1,122 +1,142 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+
+import Signup from "./pages/Signup";
+import Login from "./pages/Login";
+import Home from "./pages/Home";
+import Profile from "./pages/Profile";
+import ChangePassword from "./pages/ChangePassword";
+import CustomerBookings from "./pages/CustomerBookings";
+import ServiceDetails from "./pages/ServiceDetails";
+import ProviderBookings from "./pages/ProviderBookings";
+import AdminDashboard from "./pages/AdminDashboard";
+import ManageServices from "./pages/ManageServices";
+import ManageProviders from "./pages/ManageProviders";
+import ManageBookings from "./pages/ManageBookings";
+import ProviderApplication from "./pages/ProviderApplication";
+
+import Navbar from "./components/Navbar";
+import AuthProvider from "./context/AuthContext";
+import ProtectedRoute from "./components/ProtectedRoute";
+
+import "./App.css";
 
 function App() {
-  const [count, setCount] = useState(0)
+    return (
+        <AuthProvider>
+            <BrowserRouter>
+                <Navbar />
 
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+                <Routes>
+                    <Route path="/" element={<Navigate to="/home" replace />} />
 
-      <div className="ticks"></div>
+                    <Route path="/signup" element={<Signup />} />
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+                    <Route path="/login" element={<Login />} />
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+                    <Route
+                        path="/home"
+                        element={
+                            <ProtectedRoute allowedRoles={["customer"]}>
+                                <Home />
+                            </ProtectedRoute>
+                        }
+                    />
+
+                    <Route
+                        path="/services/:serviceId"
+                        element={
+                            <ProtectedRoute allowedRoles={["customer"]}>
+                                <ServiceDetails />
+                            </ProtectedRoute>
+                        }
+                    />
+
+                    <Route
+                        path="/my-bookings"
+                        element={
+                            <ProtectedRoute allowedRoles={["customer"]}>
+                                <CustomerBookings />
+                            </ProtectedRoute>
+                        }
+                    />
+
+                    <Route
+                        path="/provider/bookings"
+                        element={
+                            <ProtectedRoute allowedRoles={["provider"]}>
+                                <ProviderBookings />
+                            </ProtectedRoute>
+                        }
+                    />
+
+                    <Route
+                        path="/admin"
+                        element={
+                            <ProtectedRoute allowedRoles={["admin"]}>
+                                <AdminDashboard />
+                            </ProtectedRoute>
+                        }
+                    />
+
+                    <Route
+                        path="/admin/services"
+                        element={
+                            <ProtectedRoute allowedRoles={["admin"]}>
+                                <ManageServices />
+                            </ProtectedRoute>
+                        }
+                    />
+
+                    <Route
+                        path="/admin/providers"
+                        element={
+                            <ProtectedRoute allowedRoles={["admin"]}>
+                                <ManageProviders />
+                            </ProtectedRoute>
+                        }
+                    />
+
+                    <Route
+                        path="/admin/bookings"
+                        element={
+                            <ProtectedRoute allowedRoles={["admin"]}>
+                                <ManageBookings />
+                            </ProtectedRoute>
+                        }
+                    />
+
+                    <Route
+                        path="/profile"
+                        element={
+                            <ProtectedRoute>
+                                <Profile />
+                            </ProtectedRoute>
+                        }
+                    />
+
+                    <Route
+                        path="/change-password"
+                        element={
+                            <ProtectedRoute>
+                                <ChangePassword />
+                            </ProtectedRoute>
+                        }
+                    />
+
+                    <Route
+                        path="/provider/apply"
+                        element={
+                            <ProtectedRoute allowedRoles={["customer"]}>
+                                 <ProviderApplication />
+                            </ProtectedRoute>
+                        }
+                    />
+
+                </Routes>
+            </BrowserRouter>
+        </AuthProvider>
+    );
 }
 
-export default App
+export default App;
